@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="aurora">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>همسفر | سامانه سفر اشتراکی دانشجویی</title>
+    <!-- آیکون تب مرورگر -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='112' x='4' y='4' rx='28' fill='url(%23g)'/%3E%3Cpath d='M60 22 L92 34 V58 C92 78 78 92 60 100 C42 92 28 78 28 58 V34 Z' fill='rgba(5,10,31,0.35)' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='38' y='56' width='44' height='16' rx='6' fill='%23ffffff'/%3E%3Ccircle cx='47' cy='74' r='4.5' fill='%2338bdf8'/%3E%3Ccircle cx='73' cy='74' r='4.5' fill='%23c084fc'/%3E%3C/svg%3E">
+    <!-- فونت وزیرمتن و آیکون‌های Font Awesome 6.4.0 -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =========================================================
+           سیستم طراحی شیشه‌ای رنگین‌کمانی و ۳ تم (Aurora / Midnight / Light)
+           ========================================================= */
+        :root,
+        [data-theme="aurora"] {
+            --bg-base: #050a1f;
+            --bg-grad: radial-gradient(circle at 12% 100%, rgba(0, 210, 255, 0.32) 0%, transparent 46%),
+                       radial-gradient(circle at 86% 88%, rgba(139, 92, 246, 0.34) 0%, transparent 48%),
+                       radial-gradient(circle at 52% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 42%),
+                       linear-gradient(155deg, #050a1f 0%, #091230 52%, #0d0a29 100%);
+            --glass-card-bg: linear-gradient(140deg, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.12) 48%, rgba(168, 85, 247, 0.2) 100%);
+            --glass-surface: rgba(15, 23, 48, 0.62);
+            --glass-inset: rgba(10, 16, 38, 0.52);
+            --glass-input: rgba(15, 23, 42, 0.48);
+            --glass-border: rgba(186, 230, 253, 0.24);
+            --glass-border-strong: rgba(196, 181, 253, 0.38);
+            --hairline: rgba(255, 255, 255, 0.12);
+            --text-main: #ffffff;
+            --text-soft: rgba(226, 232, 240, 0.86);
+            --text-muted: rgba(148, 163, 184, 0.86);
+            --cyan: #38bdf8;
+            --cyan-bright: #22d3ee;
+            --indigo: #6366f1;
+            --violet: #a855f7;
+            --magenta: #c084fc;
+            --gold: #fbbf24;
+            --success: #34d399;
+            --danger: #fb7185;
+            --card-shadow: 0 24px 60px rgba(2, 6, 23, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+            --header-bg: rgba(7, 13, 34, 0.72);
+            --dock-bg: rgba(11, 18, 44, 0.82);
+            --select-option-bg: #0c1433;
+            --wave-opacity: 0.65;
+        }
+
+        [data-theme="midnight"] {
+            --bg-base: #03050f;
+            --bg-grad: radial-gradient(circle at 18% 95%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+                       radial-gradient(circle at 82% 85%, rgba(124, 58, 237, 0.18) 0%, transparent 46%),
+                       linear-gradient(160deg, #03050f 0%, #070b1a 55%, #050714 100%);
+            --glass-card-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.72) 100%);
+            --glass-surface: rgba(10, 15, 30, 0.76);
+            --glass-inset: rgba(6, 10, 22, 0.7);
+            --glass-input: rgba(8, 12, 26, 0.72);
+            --glass-border: rgba(148, 163, 184, 0.18);
+            --glass-border-strong: rgba(99, 102, 241, 0.36);
+            --hairline: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-soft: rgba(203, 213, 225, 0.88);
+            --text-muted: rgba(148, 163, 184, 0.75);
+            --header-bg: rgba(5, 8, 20, 0.84);
+            --dock-bg: rgba(8, 12, 28, 0.9);
+            --select-option-bg: #070b1a;
+            --wave-opacity: 0.32;
+        }
+
+        [data-theme="light"] {
+            --bg-base: #eef4ff;
+            --bg-grad: radial-gradient(circle at 14% 96%, rgba(56, 189, 248, 0.34) 0%, transparent 46%),
+                       radial-gradient(circle at 86% 88%, rgba(192, 132, 252, 0.34) 0%, transparent 48%),
+                       radial-gradient(circle at 50% 10%, rgba(165, 180, 252, 0.28) 0%, transparent 45%),
+                       linear-gradient(155deg, #f2f7ff 0%, #eaf0ff 52%, #f4edff 100%);
+            --glass-card-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.78) 0%, rgba(238, 246, 255, 0.72) 50%, rgba(245, 238, 255, 0.76) 100%);
+            --glass-surface: rgba(255, 255, 255, 0.68);
+            --glass-inset: rgba(226, 236, 255, 0.56);
+            --glass-input: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(99, 102, 241, 0.22);
+            --glass-border-strong: rgba(99, 102, 241, 0.38);
+            --hairline: rgba(15, 23, 42, 0.1);
+            --text-main: #0f172a;
+            --text-soft: #334155;
+            --text-muted: #64748b;
+            --card-shadow: 0 20px 45px rgba(79, 70, 229, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            --header-bg: rgba(255, 255, 255, 0.75);
+            --dock-bg: rgba(255, 255, 255, 0.84);
+            --select-option-bg: #ffffff;
+            --wave-opacity: 0.45;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-base);
+            background-image: var(--bg-grad);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-size: 14px;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.35s ease, color 0.25s ease;
+        }
+
+        /* حذف کامل فلش‌های عددی در تمام مرورگرها */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        /* =========================================================
+           موج شفق فیروزه‌ای و هاله‌های بنفش پس‌زمینه (مشابه اسکرین‌شات)
+           ========================================================= */
+        .aurora-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .aurora-wave-left {
+            position: absolute;
+            bottom: -160px;
+            left: -12%;
+            width: 68vw;
+            min-width: 420px;
+            height: 360px;
+            border-radius: 50% 60% 40% 50%;
+            background: radial-gradient(ellipse at 35% 35%, rgba(0, 210, 255, 0.72) 0%, rgba(34, 211, 238, 0.34) 38%, rgba(59, 130, 246, 0.12) 65%, transparent 80%);
+            filter: blur(42px);
+            opacity: var(--wave-opacity);
+            transform: rotate(-8deg);
+        }
+
+        .aurora-orb-right {
+            position: absolute;
+            bottom: -110px;
+            right: -8%;
+            width: 52vw;
+            min-width: 340px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.56) 0%, rgba(192, 38, 211, 0.24) 45%, transparent 74%);
+            filter: blur(75px);
+            opacity: var(--wave-opacity);
+        }
+
+        .aurora-orb-center {
+            position: absolute;
+            top: 16%;
+            left: 22%;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(139, 92, 246, 0.18) 50%, transparent 75%);
+            filter: blur(85px);
+            opacity: var(--wave-opacity);
+        }
+
+        /* =========================================================
+           کلاس‌های پایه و انیمیشن‌ها
+           ========================================================= */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 10px; }
+        .mt-2 { margin-top: 18px; }
+
+        .view {
+            display: none;
+            animation: viewEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .view.active { display: block; }
+
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           نشان برند شیشه‌ای (44px Glossy Rounded-Square)
+           ========================================================= */
+        .brand-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 8px 22px rgba(99, 102, 241, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-texts {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: -0.2px;
+        }
+
+        .brand-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           سوییچر شیشه‌ای ۳ حالته تم (مطابق اسکرین‌شات)
+           ========================================================= */
+        .theme-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(139, 92, 246, 0.22));
+            border: 1px solid var(--glass-border-strong);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 8px 22px rgba(2, 6, 23, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+        }
+
+        .theme-btn {
+            width: 34px;
+            height: 30px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--text-soft);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.22s ease;
+        }
+
+        .theme-btn:hover {
+            color: var(--text-main);
+        }
+
+        .theme-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(139, 92, 246, 0.48));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+        }
+
+        /* =========================================================
+           کارت‌های شیشه‌ای رنگین‌کمانی (Iridescent Glass Cards)
+           ========================================================= */
+        .iridescent-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            box-shadow: var(--card-shadow);
+            padding: 26px;
+            position: relative;
+        }
+
+        .glass-panel {
+            background: var(--glass-surface);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            position: relative;
+        }
+
+        /* =========================================================
+           دکمه‌ها و فیلدها (Gradient Cyan -> Indigo -> Magenta)
+           ========================================================= */
+        .btn-gradient {
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8 0%, #6366f1 52%, #c084fc 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            padding: 13px 20px;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 10px 26px rgba(99, 102, 241, 0.42);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(99, 102, 241, 0.56);
+            filter: brightness(1.06);
+        }
+
+        .btn-gradient:active { transform: scale(0.98); }
+
+        .btn-gradient-sm {
+            background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #c084fc 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 12px;
+            padding: 8px 15px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gradient-sm:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: var(--glass-border-strong);
+        }
+
+        .btn-danger-glass {
+            background: rgba(251, 113, 133, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(251, 113, 133, 0.38);
+            border-radius: 11px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="light"] .btn-danger-glass {
+            color: #be123c;
+        }
+
+        .btn-danger-glass:hover {
+            background: #e11d48;
+            color: #ffffff;
+            border-color: #e11d48;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+        }
+
+        .input-box { position: relative; }
+        .input-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .glass-input,
+        .glass-select,
+        .glass-textarea {
+            width: 100%;
+            background: var(--glass-input);
+            border: 1px solid var(--glass-border);
+            border-radius: 13px;
+            padding: 12px 14px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+            color-scheme: dark;
+        }
+
+        [data-theme="light"] .glass-input,
+        [data-theme="light"] .glass-select,
+        [data-theme="light"] .glass-textarea {
+            color-scheme: light;
+        }
+
+        .input-box .glass-input { padding-right: 42px; }
+
+        .glass-select option {
+            background: var(--select-option-bg);
+            color: var(--text-main);
+        }
+
+        .glass-textarea {
+            resize: vertical;
+            min-height: 84px;
+            line-height: 1.65;
+        }
+
+        .glass-input:focus,
+        .glass-select:focus,
+        .glass-textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+        }
+
+        .input-box:focus-within i { color: var(--cyan); }
+
+        /* کنترل کپسولی (جنسیت و تب‌ها) */
+        .segmented-glass {
+            display: inline-flex;
+            width: 100%;
+            background: var(--glass-input);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .seg-item {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.22s ease;
+        }
+
+        .seg-item.active {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.34), rgba(139, 92, 246, 0.42));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] .seg-item.active {
+            background: linear-gradient(90deg, #38bdf8, #6366f1);
+            color: #ffffff;
+        }
+
+        .seg-badge {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =========================================================
+           صفحه ورود و ثبت‌نام (دقیقاً مطابق چیدمان ۲ ستونه اسکرین‌شات)
+           ========================================================= */
+        .auth-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+        }
+
+        .auth-wrapper.active { display: flex; }
+
+        .auth-topbar {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .auth-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 10px 28px 36px;
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        /* ستون راست (RTL): کارت ورود شیشه‌ای */
+        .auth-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .auth-card-head-text h2 {
+            margin: 0 0 4px;
+            font-size: 21px;
+            font-weight: 900;
+        }
+
+        .auth-card-head-text p {
+            margin: 0;
+            font-size: 12.5px;
+            color: var(--text-soft);
+        }
+
+        .auth-inset-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--glass-inset);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .auth-inset-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .auth-inset-box strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 3px;
+            color: var(--text-main);
+        }
+
+        .auth-inset-box span {
+            font-size: 11.5px;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        /* ستون چپ (RTL): تصویرسازی نئونی سه‌بعدی + ۴ تایل شیشه‌ای پایین */
+        .auth-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .hero-visual-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-svg-art {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.38)) drop-shadow(0 18px 36px rgba(139, 92, 246, 0.34));
+            animation: floatArt 5.5s ease-in-out infinite;
+        }
+
+        @keyframes floatArt {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        .feature-tiles-row {
+            width: 100%;
+            max-width: 470px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .feature-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 9px;
+        }
+
+        .tile-icon-sq {
+            width: 54px;
+            height: 54px;
+            border-radius: 17px;
+            background: linear-gradient(140deg, rgba(56, 189, 248, 0.28), rgba(139, 92, 246, 0.34));
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 10px 24px rgba(2, 6, 23, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ffffff;
+            transition: transform 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .feature-tile:hover .tile-icon-sq {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(56, 189, 248, 0.38);
+        }
+
+        .tile-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            line-height: 1.4;
+        }
+
+        /* =========================================================
+           هدر چسبان پس از ورود (Sticky Glass Header)
+           ========================================================= */
+        #app-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: var(--header-bg);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.26);
+        }
+
+        #app-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--indigo), var(--magenta), transparent);
+            opacity: 0.8;
+        }
+
+        .app-header-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 10px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-mid {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .active-trips-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            color: var(--text-soft);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .active-trips-pill i { color: var(--cyan); }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .token-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.1));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 5px 12px 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .token-pill:hover { transform: translateY(-1px); }
+
+        .coin-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .token-num { font-weight: 900; font-size: 14px; color: var(--gold); }
+        .token-txt { font-size: 11px; color: var(--text-soft); }
+
+        .profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            padding: 4px 10px 4px 12px;
+            border-radius: 999px;
+        }
+
+        .avatar-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #6366f1, #c084fc);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .profile-name { font-size: 12.5px; font-weight: 800; color: var(--text-main); }
+        .profile-meta-row { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
+        .profile-star { font-size: 10.5px; color: var(--gold); font-weight: 800; }
+        .profile-sid { font-size: 10px; color: var(--text-muted); direction: ltr; }
+
+        /* =========================================================
+           محتوای اصلی داشبورد (Desktop 2-Column + Mobile Compact)
+           ========================================================= */
+        .app-main {
+            position: relative;
+            z-index: 1;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 22px 22px 118px;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .welcome-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+        }
+
+        .welcome-strip h2 {
+            margin: 0 0 4px;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .welcome-strip p {
+            margin: 0;
+            font-size: 12.5px;
+            color: var(--text-soft);
+        }
+
+        .text-cyan { color: var(--cyan); }
+
+        /* منوی کشویی فشرده فیلتر مسیر (بسته در حالت پیش‌فرض) */
+        .filter-accordion {
+            background: var(--glass-surface);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.22s ease;
+        }
+
+        .filter-accordion.open,
+        .filter-accordion.has-filter {
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+
+        .filter-bar { display: flex; align-items: center; }
+
+        .filter-toggle {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 11px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+
+        .filter-right {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .filter-ico-sq {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: rgba(56, 189, 248, 0.18);
+            color: var(--cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .active-filter-chip {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.26));
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .filter-chevron {
+            color: var(--text-muted);
+            font-size: 12px;
+            transition: transform 0.25s ease;
+        }
+
+        .filter-accordion.open .filter-chevron {
+            transform: rotate(180deg);
+            color: var(--cyan);
+        }
+
+        .filter-clear-btn {
+            background: rgba(251, 113, 133, 0.18);
+            border: none;
+            border-right: 1px solid var(--hairline);
+            color: var(--danger);
+            width: 42px;
+            align-self: stretch;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .filter-clear-btn:hover {
+            background: #e11d48;
+            color: #ffffff;
+        }
+
+        .filter-panel {
+            padding: 0 15px 15px;
+            border-top: 1px solid var(--hairline);
+            animation: viewEnter 0.2s ease;
+        }
+
+        .popular-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin: 12px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .popular-label i { color: var(--gold); }
+
+        .popular-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .route-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 11px;
+            padding: 7px 11px;
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .route-chip i { color: var(--cyan); font-size: 10px; }
+        .route-chip:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .hairline {
+            height: 1px;
+            background: var(--hairline);
+            margin: 12px 0;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .filter-actions button { flex: 1; }
+
+        /* تابلوی سفرها */
+        .board-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .board-title {
+            margin: 0;
+            font-size: 16.5px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .board-title i { color: var(--cyan); }
+        .board-tabs-wrap { width: 270px; max-width: 100%; }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .trip-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--glass-border-strong);
+        }
+
+        .trip-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--hairline);
+        }
+
+        .trip-route {
+            font-size: 14.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            word-break: break-word;
+        }
+
+        .trip-route i { color: var(--cyan); flex-shrink: 0; }
+
+        .trip-time {
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.36);
+            color: var(--gold);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .trip-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: var(--text-soft);
+            gap: 8px;
+        }
+
+        .trip-note {
+            background: var(--glass-inset);
+            border-right: 3px solid var(--cyan);
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-size: 12px;
+            color: var(--text-soft);
+            line-height: 1.55;
+            word-break: break-word;
+        }
+
+        .passengers-box {
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            border-radius: 14px;
+            padding: 9px 11px;
+            font-size: 12px;
+        }
+
+        .passengers-head {
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .passenger-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .passenger-row:first-of-type { border-top: none; }
+
+        .trip-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .pill-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .pill-own {
+            background: rgba(52, 211, 153, 0.18);
+            border-color: rgba(52, 211, 153, 0.42);
+            color: var(--success);
+        }
+
+        .pill-locked {
+            opacity: 0.72;
+            color: var(--text-muted);
+        }
+
+        .pill-cancelled {
+            background: rgba(251, 113, 133, 0.18);
+            border-color: rgba(251, 113, 133, 0.4);
+            color: var(--danger);
+        }
+
+        .trip-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* =========================================================
+           ستون کناری دسکتاپ (۴ آمار زنده + راهنمای ۳ مرحله‌ای)
+           ========================================================= */
+        .sidebar-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .widget-title {
+            margin: 0 0 14px;
+            font-size: 14.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .widget-title i { color: var(--cyan); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-tile {
+            background: var(--glass-inset);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 21px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .stat-lbl {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .steps-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12.5px;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.34));
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           صفحات داخلی (ثبت سفر، کیف پول، سوابق)
+           ========================================================= */
+        .narrow-view {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .card-head-row {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .card-head-row h3 { margin: 0 0 3px; font-size: 17.5px; font-weight: 900; }
+        .card-head-row p { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+        .time-24h-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            direction: ltr;
+        }
+
+        .time-24h-wrap select {
+            flex: 1;
+            text-align: center;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 11px 6px;
+        }
+
+        .time-colon {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--cyan);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 44px 22px;
+        }
+
+        .empty-ico-circle {
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.26));
+            border: 1px solid var(--glass-border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--cyan);
+        }
+
+        .empty-state h3 { margin: 0 0 6px; font-size: 17px; }
+        .empty-state p { margin: 0; font-size: 13px; color: var(--text-soft); }
+
+        .rating-banner {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.36);
+            border-radius: 18px;
+            padding: 13px 16px;
+            font-size: 12.5px;
+            color: var(--text-main);
+            line-height: 1.65;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(18px);
+        }
+
+        .rating-banner i { color: var(--gold); font-size: 16px; flex-shrink: 0; }
+
+        .stars-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            direction: ltr;
+        }
+
+        .star-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 2px;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .star-btn:hover {
+            color: var(--gold);
+            transform: scale(1.18);
+        }
+
+        /* =========================================================
+           داک شناور شیشه‌ای پایین صفحه (Floating Bottom Dock)
+           ========================================================= */
+        #bottom-dock {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: min(94%, 500px);
+            background: var(--dock-bg);
+            backdrop-filter: blur(24px) saturate(150%);
+            -webkit-backdrop-filter: blur(24px) saturate(150%);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: 26px;
+            padding: 7px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            box-shadow: 0 20px 48px rgba(2, 6, 23, 0.56), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+        }
+
+        .dock-btn {
+            position: relative;
+            flex: 1;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            border-radius: 18px;
+            padding: 8px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            font-size: 10.5px;
+            font-weight: 700;
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .dock-btn i { font-size: 16px; transition: transform 0.24s ease; }
+
+        .dock-indicator {
+            position: absolute;
+            bottom: 3px;
+            width: 0;
+            height: 3px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #38bdf8, #c084fc);
+            transition: width 0.24s ease;
+        }
+
+        .dock-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .dock-btn.active {
+            color: var(--text-main);
+            background: linear-gradient(140deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.24));
+            border-color: rgba(56, 189, 248, 0.42);
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+        }
+
+        .dock-btn.active i {
+            color: var(--cyan);
+            transform: translateY(-1px) scale(1.1);
+        }
+
+        .dock-btn.active .dock-indicator { width: 20px; }
+
+        .dock-btn-cta {
+            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 52%, #c084fc 100%);
+            color: #ffffff !important;
+            border-radius: 20px;
+            padding: 10px 6px;
+            margin-top: -16px;
+            font-weight: 800;
+            box-shadow: 0 10px 26px rgba(99, 102, 241, 0.5), 0 0 0 4px var(--dock-bg);
+        }
+
+        .dock-btn-cta i { color: #ffffff !important; font-size: 18px; }
+        .dock-btn-cta:hover { transform: translateY(-4px) scale(1.03); }
+
+        .dock-btn-logout:hover {
+            color: var(--danger);
+            background: rgba(251, 113, 133, 0.16);
+            border-color: rgba(251, 113, 133, 0.35);
+        }
+
+        /* =========================================================
+           مودال‌ها و Toast
+           ========================================================= */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 20, 0.76);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--glass-surface);
+            background-image: var(--glass-card-bg);
+            backdrop-filter: blur(26px) saturate(150%);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: 26px;
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-ico {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--cyan);
+        }
+
+        .modal-ico.danger {
+            background: rgba(251, 113, 133, 0.18);
+            border-color: rgba(251, 113, 133, 0.42);
+            color: var(--danger);
+        }
+
+        .modal-card h3 { margin: 0 0 8px; font-size: 17px; }
+        .modal-card p { margin: 0; font-size: 13px; color: var(--text-soft); line-height: 1.65; }
+
+        .contact-reveal {
+            margin: 14px 0;
+            padding: 13px;
+            border-radius: 14px;
+            background: var(--glass-inset);
+            border: 1px solid var(--glass-border-strong);
+            font-size: 18px;
+            font-weight: 900;
+            direction: ltr;
+            color: var(--cyan);
+            word-break: break-all;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-actions button { flex: 1; }
+
+        .toast {
+            position: fixed;
+            bottom: 98px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            z-index: 3000;
+            min-width: 240px;
+            max-width: 90vw;
+            background: linear-gradient(90deg, #38bdf8, #6366f1, #a855f7);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 11px 22px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 12px 30px rgba(2, 6, 23, 0.48);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================================
+           واکنش‌گرایی برای تبلت و موبایل (< 900px و < 640px)
+           ========================================================= */
+        @media (max-width: 900px) {
+            .auth-topbar { padding: 14px 16px; }
+            .auth-stage {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 4px 16px 32px;
+                max-width: 480px;
+            }
+            .iridescent-card { padding: 20px 18px; border-radius: 22px; }
+            .hero-visual-wrap { max-width: 260px; }
+            .feature-tiles-row { gap: 10px; }
+            .tile-icon-sq { width: 46px; height: 46px; font-size: 17px; border-radius: 14px; }
+            .tile-label { font-size: 10.5px; }
+
+            .header-mid { display: none; }
+            .dashboard-layout { grid-template-columns: 1fr; gap: 16px; }
+            .trips-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .brand-badge { width: 38px; height: 38px; font-size: 17px; border-radius: 12px; }
+            .brand-name { font-size: 16px; }
+            .brand-sub { font-size: 10.5px; }
+            .theme-btn { width: 30px; height: 28px; font-size: 12px; }
+
+            .app-header-inner { padding: 9px 12px; gap: 8px; }
+            .app-header-inner .brand-sub,
+            .profile-sid { display: none; }
+            .header-left-group .theme-pill { display: none; }
+            .app-main { padding: 12px 12px 108px; }
+
+            /* بنر خوش‌آمدگویی تک‌خطی و فشرده در موبایل */
+            .welcome-strip {
+                padding: 12px 14px;
+                margin-bottom: 12px;
+                border-radius: 16px;
+            }
+            .welcome-strip h2 { font-size: 15px; margin: 0; }
+            .welcome-strip p { display: none; }
+
+            .popular-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .route-chip {
+                justify-content: center;
+                font-size: 11px;
+                padding: 7px 6px;
+            }
+
+            .board-tabs-wrap { width: 100%; }
+            .form-row-2 { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+            .stat-tile { padding: 10px 4px; border-radius: 12px; }
+            .stat-val { font-size: 16px; }
+            .stat-lbl { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- لایه نورپردازی و موج شفق پس‌زمینه -->
+    <div class="aurora-backdrop" aria-hidden="true">
+        <div class="aurora-wave-left"></div>
+        <div class="aurora-orb-right"></div>
+        <div class="aurora-orb-center"></div>
+    </div>
+
+    <!-- اعلان سیستم -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- =========================================================
+         صفحه ورود و ثبت‌نام (Auth View)
+         ========================================================= -->
+    <section id="view-auth" class="auth-wrapper active">
+        <!-- نوار بالای صفحه ورود -->
+        <header class="auth-topbar">
+            <div class="brand-lockup">
+                <div class="brand-badge"><i class="fa fa-car-side"></i></div>
+                <div class="brand-texts">
+                    <span class="brand-name">همسفر</span>
+                    <span class="brand-sub">سامانه سفر اشتراکی دانشجویی</span>
+                </div>
+            </div>
+
+            <!-- سوییچر ۳ حالته تم (مطابق اسکرین‌شات) -->
+            <div class="theme-pill" role="group" aria-label="تغییر تم">
+                <button type="button" class="theme-btn active" data-set-theme="aurora" onclick="setTheme('aurora')" title="تم شفق نئونی">
+                    <i class="fa fa-desktop"></i>
+                </button>
+                <button type="button" class="theme-btn" data-set-theme="midnight" onclick="setTheme('midnight')" title="تم شب عمیق">
+                    <i class="fa fa-moon"></i>
+                </button>
+                <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')" title="تم روشن یخی">
+                    <i class="fa fa-sun"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- چیدمان ۲ ستونه: کارت ورود (راست) + تصویرسازی و ۴ تایل (چپ) -->
+        <div class="auth-stage">
+            <!-- ستون راست: کارت شیشه‌ای ورود و ثبت‌نام -->
+            <div class="iridescent-card">
+                <div class="auth-card-head">
+                    <div class="auth-card-head-text">
+                        <h2>ورود به همسفر</h2>
+                        <p>اطلاعات دانشجویی خود را وارد کنید</p>
+                    </div>
+                    <div class="brand-badge"><i class="fa fa-shield-alt"></i></div>
+                </div>
+
+                <form id="auth-form" onsubmit="handleLogin(event)" autocomplete="off">
+                    <div class="form-group">
+                        <label for="reg-name">نام و نام خانوادگی</label>
+                        <div class="input-box">
+                            <i class="fa fa-user"></i>
+                            <input type="text" id="reg-name" class="glass-input" required maxlength="60">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-sid">شماره دانشجویی</label>
+                        <div class="input-box">
+                            <i class="fa fa-id-card"></i>
+                            <input type="text" id="reg-sid" class="glass-input" inputmode="numeric" maxlength="15" required style="direction:ltr; text-align:right;" oninput="sanitizeNumericInput(this)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>جنسیت</label>
+                        <input type="hidden" id="reg-gender" value="آقا">
+                        <div class="segmented-glass">
+                            <button type="button" class="seg-item active" data-gender="آقا" onclick="selectGender(this)">
+                                <i class="fa fa-mars"></i> آقا
+                            </button>
+                            <button type="button" class="seg-item" data-gender="خانم" onclick="selectGender(this)">
+                                <i class="fa fa-venus"></i> خانم
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-contact">شماره موبایل یا آیدی تلگرام</label>
+                        <div class="input-box">
+                            <i class="fa fa-phone-alt"></i>
+                            <input type="text" id="reg-contact" class="glass-input" required maxlength="50" style="direction:ltr; text-align:right;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-gradient mt-1">
+                        <i class="fa fa-fingerprint"></i>
+                        <span>ثبت‌نام و ورود به سامانه</span>
+                        <i class="fa fa-arrow-left"></i>
+                    </button>
+                </form>
+
+                <!-- کادر شیشه‌ای هدیه در پایین کارت -->
+                <div class="auth-inset-box">
+                    <div class="auth-inset-ico"><i class="fa fa-gift"></i></div>
+                    <div>
+                        <strong>هدیه ورود به سامانه</strong>
+                        <span>۱۰ توکن رایگان بلافاصله پس از ثبت‌نام اولیه به حساب شما اضافه می‌شود.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ستون چپ: تصویرسازی نئونی سه‌بعدی + ۴ تایل ویژگی -->
+            <div class="auth-showcase">
+                <div class="hero-visual-wrap">
+                    <svg class="hero-svg-art" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="تصویرسازی شیشه‌ای همسفر">
+                        <defs>
+                            <linearGradient id="neonCyanViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22d3ee"/>
+                                <stop offset="50%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#e879f9"/>
+                            </linearGradient>
+                            <linearGradient id="shieldGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(56,189,248,0.34)"/>
+                                <stop offset="55%" stop-color="rgba(99,102,241,0.22)"/>
+                                <stop offset="100%" stop-color="rgba(192,132,252,0.36)"/>
+                            </linearGradient>
+                            <linearGradient id="roadRibbon" x1="0%" y1="50%" x2="100%" y2="50%">
+                                <stop offset="0%" stop-color="#22d3ee"/>
+                                <stop offset="50%" stop-color="#818cf8"/>
+                                <stop offset="100%" stop-color="#f0abfc"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- حلقه نئونی مدار پشت -->
+                        <ellipse cx="210" cy="182" rx="164" ry="74" transform="rotate(-11 210 182)" stroke="url(#roadRibbon)" stroke-width="6" stroke-opacity="0.72"/>
+                        <ellipse cx="210" cy="182" rx="154" ry="64" transform="rotate(-11 210 182)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="10 10"/>
+
+                        <!-- سپر شیشه‌ای مرکزی -->
+                        <path d="M210 34 L318 74 V162 C318 228 272 276 210 302 C148 276 102 228 102 162 V74 Z" fill="url(#shieldGlass)" stroke="url(#neonCyanViolet)" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M210 48 L304 83 V160 C304 218 264 260 210 284 C156 260 116 218 116 160 V83 Z" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.6"/>
+
+                        <!-- کلاه فارغ‌التحصیلی نورانی بالای سپر -->
+                        <path d="M210 74 L264 96 L210 118 L156 96 Z" fill="url(#neonCyanViolet)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M178 107 V124 C178 132 192 138 210 138 C228 138 242 132 242 124 V107" fill="rgba(99,102,241,0.45)" stroke="#bae6fd" stroke-width="2"/>
+                        <path d="M254 100 V128" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="254" cy="132" r="4.5" fill="#22d3ee"/>
+
+                        <!-- نوار جاده بی‌نهایت -->
+                        <path d="M84 212 C122 162 170 236 210 198 C250 160 298 232 336 184" stroke="url(#roadRibbon)" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+                        <path d="M84 212 C122 162 170 236 210 198 C250 160 298 232 336 184" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.85"/>
+
+                        <!-- خودروی مدرن شیشه‌ای روی جاده -->
+                        <g transform="translate(148, 152)">
+                            <path d="M18 28 L34 8 H90 L108 28 Z" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+                            <rect x="6" y="26" width="112" height="28" rx="12" fill="url(#neonCyanViolet)" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="30" cy="54" r="9.5" fill="#091230" stroke="#22d3ee" stroke-width="3"/>
+                            <circle cx="94" cy="54" r="9.5" fill="#091230" stroke="#e879f9" stroke-width="3"/>
+                            <circle cx="17" cy="39" r="3.5" fill="#ffffff"/>
+                            <circle cx="107" cy="39" r="3.5" fill="#ffffff"/>
+                        </g>
+
+                        <!-- پین لوکیشن مبدأ (چپ) -->
+                        <g transform="translate(68, 108)">
+                            <path d="M24 0 C10.7 0 0 10.7 0 24 C0 40 24 62 24 62 C24 62 48 40 48 24 C48 10.7 37.3 0 24 0 Z" fill="rgba(34,211,238,0.28)" stroke="#22d3ee" stroke-width="3"/>
+                            <circle cx="24" cy="24" r="8.5" fill="#ffffff"/>
+                        </g>
+
+                        <!-- پین لوکیشن مقصد (راست) -->
+                        <g transform="translate(306, 92)">
+                            <path d="M22 0 C9.8 0 0 9.8 0 22 C0 36.5 22 56 22 56 C22 56 44 36.5 44 22 C44 9.8 34.2 0 22 0 Z" fill="rgba(232,121,249,0.28)" stroke="#e879f9" stroke-width="3"/>
+                            <circle cx="22" cy="22" r="7.5" fill="#ffffff"/>
+                        </g>
+
+                        <!-- ستاره‌های کوچک درخشان -->
+                        <circle cx="118" cy="64" r="3.5" fill="#22d3ee"/>
+                        <circle cx="322" cy="244" r="4" fill="#e879f9"/>
+                        <circle cx="88" cy="264" r="3" fill="#818cf8"/>
+                    </svg>
+                </div>
+
+                <!-- ۴ تایل شیشه‌ای زیر تصویرسازی (مطابق اسکرین‌شات) -->
+                <div class="feature-tiles-row">
+                    <div class="feature-tile">
+                        <div class="tile-icon-sq"><i class="fa fa-wallet"></i></div>
+                        <span class="tile-label">کاهش ۷۵٪ هزینه</span>
+                    </div>
+                    <div class="feature-tile">
+                        <div class="tile-icon-sq"><i class="fa fa-shield-alt"></i></div>
+                        <span class="tile-label">محیط امن دانشجویی</span>
+                    </div>
+                    <div class="feature-tile">
+                        <div class="tile-icon-sq"><i class="fa fa-bolt"></i></div>
+                        <span class="tile-label">هماهنگی زیر ۱ دقیقه</span>
+                    </div>
+                    <div class="feature-tile">
+                        <div class="tile-icon-sq"><i class="fa fa-star"></i></div>
+                        <span class="tile-label">امتیازدهی و نظم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         هدر چسبان شیشه‌ای پس از ورود
+         ========================================================= -->
+    <header id="app-header" class="hidden">
+        <div class="app-header-inner">
+            <div class="brand-lockup" onclick="nav('dashboard')">
+                <div class="brand-badge"><i class="fa fa-car-side"></i></div>
+                <div class="brand-texts">
+                    <span class="brand-name">همسفر</span>
+                    <span class="brand-sub">سامانه سفر اشتراکی دانشجویی</span>
+                </div>
+            </div>
+
+            <div class="header-mid">
+                <div class="active-trips-pill">
+                    <i class="fa fa-route"></i>
+                    <span>سفرهای فعال: <b id="header-active-trips">0</b></span>
+                </div>
+                <button type="button" class="btn-gradient-sm" onclick="nav('add')">
+                    <i class="fa fa-plus"></i> ثبت سفر سریع
+                </button>
+            </div>
+
+            <div class="header-left-group">
+                <div class="theme-pill" role="group" aria-label="تغییر تم">
+                    <button type="button" class="theme-btn active" data-set-theme="aurora" onclick="setTheme('aurora')" title="تم شفق نئونی">
+                        <i class="fa fa-desktop"></i>
+                    </button>
+                    <button type="button" class="theme-btn" data-set-theme="midnight" onclick="setTheme('midnight')" title="تم شب عمیق">
+                        <i class="fa fa-moon"></i>
+                    </button>
+                    <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')" title="تم روشن یخی">
+                        <i class="fa fa-sun"></i>
+                    </button>
+                </div>
+
+                <div class="token-pill" onclick="nav('wallet')" title="موجودی توکن">
+                    <div class="coin-dot"><i class="fa fa-coins"></i></div>
+                    <span class="token-num" id="header-tokens">0</span>
+                    <span class="token-txt">توکن</span>
+                </div>
+
+                <div class="profile-pill">
+                    <div class="avatar-dot" id="header-avatar">ک</div>
+                    <div class="profile-info">
+                        <span class="profile-name" id="header-name">کاربر</span>
+                        <div class="profile-meta-row">
+                            <span class="profile-star"><i class="fa fa-star"></i> <span id="header-rating">5.0</span></span>
+                            <span class="profile-sid" id="header-sid"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         بدنه اصلی اپلیکیشن (پس از ورود)
+         ========================================================= -->
+    <main id="app-main" class="app-main hidden">
+        <!-- صفحه داشبورد -->
+        <section id="view-dashboard" class="view">
+            <div class="dashboard-layout">
+                <!-- ستون اصلی -->
+                <div>
+                    <!-- نوار خوش‌آمدگویی -->
+                    <div class="iridescent-card welcome-strip">
+                        <div>
+                            <h2>سلام <span id="welcome-name" class="text-cyan">کاربر</span> 👋</h2>
+                            <p>هم‌مسیرت را پیدا کن یا سفر جدید ثبت کن تا بقیه به تو بپیوندند.</p>
+                        </div>
+                        <button type="button" class="btn-gradient-sm" onclick="nav('add')">
+                            <i class="fa fa-plus"></i> سفر جدید
+                        </button>
+                    </div>
+
+                    <!-- منوی کشویی فشرده فیلتر مسیر (بسته در حالت پیش‌فرض) -->
+                    <div class="filter-accordion" id="filter-accordion">
+                        <div class="filter-bar">
+                            <button type="button" class="filter-toggle" id="filter-toggle" onclick="toggleFilterMenu()" aria-expanded="false">
+                                <span class="filter-right">
+                                    <span class="filter-ico-sq"><i class="fa fa-sliders-h"></i></span>
+                                    <span>فیلتر مسیر</span>
+                                    <span class="active-filter-chip hidden" id="active-filter-chip"></span>
+                                </span>
+                                <i class="fa fa-chevron-down filter-chevron"></i>
+                            </button>
+                            <button type="button" class="filter-clear-btn hidden" id="filter-clear-btn" onclick="resetFilters()" title="پاک‌کردن فیلتر">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+
+                        <div class="filter-panel hidden" id="filter-panel">
+                            <div class="popular-label">
+                                <i class="fa fa-fire"></i> مسیرهای پرتردد
+                            </div>
+                            <div class="popular-grid">
+                                <button type="button" class="route-chip" onclick="applyQuickRoute('دانشگاه', 'خوابگاه پسران')">
+                                    دانشگاه <i class="fa fa-long-arrow-alt-left"></i> خوابگاه پسران
+                                </button>
+                                <button type="button" class="route-chip" onclick="applyQuickRoute('خوابگاه پسران', 'دانشگاه')">
+                                    خوابگاه پسران <i class="fa fa-long-arrow-alt-left"></i> دانشگاه
+                                </button>
+                                <button type="button" class="route-chip" onclick="applyQuickRoute('دانشگاه', 'خوابگاه دختران')">
+                                    دانشگاه <i class="fa fa-long-arrow-alt-left"></i> خوابگاه دختران
+                                </button>
+                                <button type="button" class="route-chip" onclick="applyQuickRoute('دانشگاه', 'نوبنیاد')">
+                                    دانشگاه <i class="fa fa-long-arrow-alt-left"></i> نوبنیاد
+                                </button>
+                            </div>
+
+                            <div class="hairline"></div>
+
+                            <div class="form-row-2">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="filter-from">مبدأ</label>
+                                    <select id="filter-from" class="glass-select" onchange="renderTrips()">
+                                        <option value="">همه مبدأها</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="filter-to">مقصد</label>
+                                    <select id="filter-to" class="glass-select" onchange="renderTrips()">
+                                        <option value="">همه مقصدها</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="filter-actions">
+                                <button type="button" class="btn-gradient-sm" onclick="applyAndCloseFilter()">
+                                    <i class="fa fa-search"></i> اعمال فیلتر
+                                </button>
+                                <button type="button" class="btn-glass" onclick="resetFilters()">
+                                    پاک‌کردن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نوار عنوان و تب‌های تابلوی سفرها -->
+                    <div class="board-toolbar">
+                        <h3 class="board-title"><i class="fa fa-layer-group"></i> تابلوی سفرها</h3>
+                        <div class="board-tabs-wrap">
+                            <div class="segmented-glass">
+                                <button type="button" class="seg-item active" id="tab-all" onclick="setTab('all')">
+                                    همه سفرها <span class="seg-badge" id="count-all">0</span>
+                                </button>
+                                <button type="button" class="seg-item" id="tab-mine" onclick="setTab('mine')">
+                                    سفرهای من <span class="seg-badge" id="count-mine">0</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- لیست کارت‌های سفر -->
+                    <div id="trips-container" class="trips-grid"></div>
+                </div>
+
+                <!-- ستون کناری (۴ آمار زنده + راهنمای ۳ مرحله‌ای) -->
+                <aside class="sidebar-stack">
+                    <div class="glass-panel">
+                        <h4 class="widget-title"><i class="fa fa-chart-pie"></i> وضعیت لحظه‌ای</h4>
+                        <div class="stats-grid">
+                            <div class="stat-tile">
+                                <span class="stat-val" style="color:var(--cyan);" id="stat-active">0</span>
+                                <span class="stat-lbl">سفر فعال</span>
+                            </div>
+                            <div class="stat-tile">
+                                <span class="stat-val" style="color:var(--success);" id="stat-mine">0</span>
+                                <span class="stat-lbl">سفرهای من</span>
+                            </div>
+                            <div class="stat-tile">
+                                <span class="stat-val" style="color:var(--gold);" id="stat-tokens">0</span>
+                                <span class="stat-lbl">توکن باقی‌مانده</span>
+                            </div>
+                            <div class="stat-tile">
+                                <span class="stat-val" style="color:var(--magenta);" id="stat-joined">0</span>
+                                <span class="stat-lbl">هم‌سفری‌ها</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel">
+                        <h4 class="widget-title"><i class="fa fa-info-circle"></i> روند هماهنگی</h4>
+                        <ul class="steps-list">
+                            <li>
+                                <span class="step-num">۱</span>
+                                <span>سفر مناسب را از تابلو انتخاب کنید یا سفر جدید ثبت کنید.</span>
+                            </li>
+                            <li>
+                                <span class="step-num">۲</span>
+                                <span>با تایید هم‌سفری، ۱ توکن کسر شده و اطلاعات تماس باز می‌شود.</span>
+                            </li>
+                            <li>
+                                <span class="step-num">۳</span>
+                                <span>در ساعت مقرر اسنپ مشترک بگیرید و کرایه را تقسیم کنید.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- صفحه ایجاد سفر جدید -->
+        <section id="view-add" class="view">
+            <div class="narrow-view">
+                <div class="iridescent-card">
+                    <div class="card-head-row">
+                        <div class="brand-badge"><i class="fa fa-plus"></i></div>
+                        <div>
+                            <h3>ایجاد سفر جدید</h3>
+                            <p>مشخصات حرکت را وارد کنید تا در تابلوی سفرها نمایش داده شود</p>
+                        </div>
+                    </div>
+
+                    <form id="add-trip-form" onsubmit="handleAddTrip(event)" autocomplete="off">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="trip-from">مبدأ</label>
+                                <select id="trip-from" class="glass-select" required onchange="toggleCustomLoc('from')">
+                                    <option value="دانشگاه">دانشگاه</option>
+                                    <option value="خوابگاه پسران">خوابگاه پسران</option>
+                                    <option value="خوابگاه دختران">خوابگاه دختران</option>
+                                    <option value="نوبنیاد">نوبنیاد</option>
+                                    <option value="سایر">سایر (وارد کردن دستی)</option>
+                                </select>
+                                <input type="text" id="trip-from-custom" class="glass-input hidden mt-1" maxlength="40" placeholder="نام مبدأ را بنویسید">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="trip-to">مقصد</label>
+                                <select id="trip-to" class="glass-select" required onchange="toggleCustomLoc('to')">
+                                    <option value="خوابگاه پسران">خوابگاه پسران</option>
+                                    <option value="خوابگاه دختران">خوابگاه دختران</option>
+                                    <option value="دانشگاه">دانشگاه</option>
+                                    <option value="نوبنیاد">نوبنیاد</option>
+                                    <option value="سایر">سایر (وارد کردن دستی)</option>
+                                </select>
+                                <input type="text" id="trip-to-custom" class="glass-input hidden mt-1" maxlength="40" placeholder="نام مقصد را بنویسید">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>ساعت حرکت (۲۴ ساعته)</label>
+                                <div class="time-24h-wrap">
+                                    <select id="trip-hour" class="glass-select" required aria-label="ساعت"></select>
+                                    <span class="time-colon">:</span>
+                                    <select id="trip-minute" class="glass-select" required aria-label="دقیقه"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="trip-capacity">ظرفیت هم‌سفر</label>
+                                <select id="trip-capacity" class="glass-select" required>
+                                    <option value="1">۱ نفر</option>
+                                    <option value="2" selected>۲ نفر</option>
+                                    <option value="3">۳ نفر</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trip-gender">محدودیت جنسیت</label>
+                            <select id="trip-gender" class="glass-select">
+                                <option value="فرقی ندارد">فرقی ندارد</option>
+                                <option value="فقط آقایان">فقط آقایان</option>
+                                <option value="فقط خانم‌ها">فقط خانم‌ها</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trip-note">توضیحات (اختیاری)</label>
+                            <textarea id="trip-note" class="glass-textarea" rows="3" maxlength="200"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-gradient mt-1">
+                            <i class="fa fa-paper-plane"></i>
+                            <span>ثبت در تابلوی سفرها</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحه کیف پول (خالی برای فاز بعدی) -->
+        <section id="view-wallet" class="view">
+            <div class="narrow-view">
+                <div class="iridescent-card empty-state">
+                    <div class="empty-ico-circle"><i class="fa fa-wallet"></i></div>
+                    <h3>بخش کیف پول</h3>
+                    <p>این بخش در فاز بعدی پروژه فعال خواهد شد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحه سوابق و امتیازدهی -->
+        <section id="view-rating" class="view">
+            <div class="narrow-view">
+                <div class="rating-banner">
+                    <i class="fa fa-shield-alt"></i>
+                    <span>سیستم امتیازدهی ضامن نظم سامانه است. کاربرانی که میانگین امتیازشان زیر ۲.۵ ستاره شود، امکان رزرو سفر جدید نخواهند داشت.</span>
+                </div>
+                <div id="history-container" style="display:flex; flex-direction:column; gap:14px;"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         داک شناور شیشه‌ای پایین صفحه
+         ========================================================= -->
+    <nav id="bottom-dock" class="hidden" aria-label="منوی اصلی">
+        <button type="button" class="dock-btn active" data-view="dashboard" onclick="nav('dashboard')">
+            <i class="fa fa-home"></i>
+            <span>خانه</span>
+            <span class="dock-indicator"></span>
+        </button>
+        <button type="button" class="dock-btn" data-view="wallet" onclick="nav('wallet')">
+            <i class="fa fa-wallet"></i>
+            <span>کیف پول</span>
+            <span class="dock-indicator"></span>
+        </button>
+        <button type="button" class="dock-btn dock-btn-cta" data-view="add" onclick="nav('add')">
+            <i class="fa fa-plus"></i>
+            <span>ثبت سفر</span>
+        </button>
+        <button type="button" class="dock-btn" data-view="rating" onclick="nav('rating')">
+            <i class="fa fa-star"></i>
+            <span>سوابق</span>
+            <span class="dock-indicator"></span>
+        </button>
+        <button type="button" class="dock-btn dock-btn-logout" onclick="logout()">
+            <i class="fa fa-sign-out-alt"></i>
+            <span>خروج</span>
+        </button>
+    </nav>
+
+    <!-- مودال تایید هم‌سفری -->
+    <div id="join-modal" class="modal" onclick="handleBackdropClick(event, 'join-modal')">
+        <div class="modal-card">
+            <div class="modal-ico"><i class="fa fa-handshake"></i></div>
+            <h3>تایید نهایی هم‌سفری</h3>
+            <p>با تایید این سفر، ۱ توکن از کیف پول شما کسر شده و اطلاعات تماس ایجادکننده سفر برایتان نمایش داده می‌شود.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-glass" onclick="closeModal('join-modal')">انصراف</button>
+                <button type="button" class="btn-gradient-sm" onclick="confirmJoin()">پرداخت ۱ توکن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تایید لغو سفر -->
+    <div id="delete-modal" class="modal" onclick="handleBackdropClick(event, 'delete-modal')">
+        <div class="modal-card">
+            <div class="modal-ico danger"><i class="fa fa-trash-alt"></i></div>
+            <h3>لغو سفر</h3>
+            <p>آیا از لغو این سفر مطمئن هستید؟ سفر از تابلو حذف شده و توکن اعضای پیوسته به حسابشان بازگردانده می‌شود.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-glass" onclick="closeModal('delete-modal')">انصراف</button>
+                <button type="button" class="btn-danger-glass" style="padding:10px;" onclick="confirmDeleteTrip()">بله، لغو سفر</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال نمایش اطلاعات تماس + دکمه کپی -->
+    <div id="contact-modal" class="modal" onclick="handleBackdropClick(event, 'contact-modal')">
+        <div class="modal-card">
+            <div class="modal-ico"><i class="fa fa-check"></i></div>
+            <h3 id="contact-modal-title">رزرو با موفقیت انجام شد</h3>
+            <p>اطلاعات تماس ایجادکننده سفر:</p>
+            <div class="contact-reveal" id="contact-info"></div>
+            <div class="modal-actions" style="margin-top:14px;">
+                <button type="button" class="btn-glass" onclick="copyContact()">
+                    <i class="fa fa-copy"></i> کپی تماس
+                </button>
+                <button type="button" class="btn-gradient-sm" onclick="closeModal('contact-modal')">متوجه شدم</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           مدیریت وضعیت و ذخیره‌سازی چندکاربره در LocalStorage
+           ========================================================= */
+        const STORAGE_USERS = 'hamsafar_users_v10';
+        const STORAGE_CURRENT = 'hamsafar_current_user_v10';
+        const STORAGE_TRIPS = 'hamsafar_trips_v10';
+        const STORAGE_JOINED = 'hamsafar_joined_v10';
+        const STORAGE_THEME = 'hamsafar_theme_v10';
+
+        const DEFAULT_LOCATIONS = ['دانشگاه', 'خوابگاه پسران', 'خوابگاه دختران', 'نوبنیاد'];
+
+        let users = safeParse(localStorage.getItem(STORAGE_USERS), {});
+        let user = safeParse(localStorage.getItem(STORAGE_CURRENT), null);
+        let trips = safeParse(localStorage.getItem(STORAGE_TRIPS), []);
+        let joinedTrips = safeParse(localStorage.getItem(STORAGE_JOINED), []);
+        let pendingJoinId = null;
+        let pendingDeleteId = null;
+        let currentTab = 'all';
+        let toastTimer = null;
+
+        function safeParse(str, fallback) {
+            try {
+                return str ? JSON.parse(str) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function saveData() {
+            try {
+                if (user) {
+                    users[user.sid] = user;
+                    localStorage.setItem(STORAGE_CURRENT, JSON.stringify(user));
+                }
+                localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+                localStorage.setItem(STORAGE_TRIPS, JSON.stringify(trips));
+                localStorage.setItem(STORAGE_JOINED, JSON.stringify(joinedTrips));
+            } catch (err) {
+                showToast('خطا در ذخیره‌سازی اطلاعات');
+            }
+        }
+
+        // مدیریت تم ۳ حالته
+        function setTheme(themeName) {
+            const valid = ['aurora', 'midnight', 'light'].includes(themeName) ? themeName : 'aurora';
+            document.documentElement.setAttribute('data-theme', valid);
+            try { localStorage.setItem(STORAGE_THEME, valid); } catch (e) {}
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-set-theme') === valid);
+            });
+        }
+
+        // راه‌اندازی اولیه
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem(STORAGE_THEME) || 'aurora';
+            setTheme(savedTheme);
+            init24HourPicker();
+            if (user && users[user.sid]) {
+                user = users[user.sid];
+                enterApp();
+            } else if (user) {
+                users[user.sid] = user;
+                saveData();
+                enterApp();
+            }
+        });
+
+        // بستن مودال‌ها با کلید Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('join-modal');
+                closeModal('delete-modal');
+                closeModal('contact-modal');
+            }
+        });
+
+        function handleBackdropClick(e, modalId) {
+            if (e.target.id === modalId) closeModal(modalId);
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.style.display = 'none';
+        }
+
+        // تبدیل خودکار ارقام فارسی/عربی به انگلیسی و حذف کاراکترهای غیرعددی
+        function sanitizeNumericInput(el) {
+            const fa = '۰۱۲۳۴۵۶۷۸۹';
+            const ar = '٠١٢٣٤٥٦٧٨٩';
+            let val = el.value;
+            for (let i = 0; i < 10; i++) {
+                val = val.replace(new RegExp(fa[i], 'g'), String(i));
+                val = val.replace(new RegExp(ar[i], 'g'), String(i));
+            }
+            el.value = val.replace(/[^0-9]/g, '');
+        }
+
+        function selectGender(btn) {
+            document.querySelectorAll('#auth-form .seg-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('reg-gender').value = btn.getAttribute('data-gender');
+        }
+
+        // ورود و ثبت‌نام با حفظ حساب‌های قبلی بر اساس شماره دانشجویی
+        function handleLogin(e) {
+            e.preventDefault();
+            const sidEl = document.getElementById('reg-sid');
+            sanitizeNumericInput(sidEl);
+
+            const name = document.getElementById('reg-name').value.trim();
+            const sid = sidEl.value.trim();
+            const gender = document.getElementById('reg-gender').value;
+            const contact = document.getElementById('reg-contact').value.trim();
+
+            if (!name || !sid || !contact) {
+                showToast('لطفاً تمام فیلدها را کامل کنید.');
+                return;
+            }
+            if (sid.length < 5) {
+                showToast('شماره دانشجویی معتبر وارد کنید.');
+                return;
+            }
+
+            if (users[sid]) {
+                users[sid].name = name;
+                users[sid].gender = gender;
+                users[sid].contact = contact;
+                user = users[sid];
+                saveData();
+                showToast(`خوش برگشتی ${name.split(' ')[0]}!`);
+            } else {
+                user = {
+                    name,
+                    sid,
+                    gender,
+                    contact,
+                    tokens: 10,
+                    rating: 5.0,
+                    ratingCount: 1,
+                    ratingSum: 5
+                };
+                users[sid] = user;
+                saveData();
+                showToast('ثبت‌نام موفق! ۱۰ توکن هدیه به حسابتان اضافه شد.');
+            }
+
+            enterApp();
+        }
+
+        function enterApp() {
+            document.getElementById('view-auth').classList.remove('active');
+            document.getElementById('app-header').classList.remove('hidden');
+            document.getElementById('app-main').classList.remove('hidden');
+            document.getElementById('bottom-dock').classList.remove('hidden');
+            syncFilterOptions();
+            updateUIStats();
+            nav('dashboard');
+        }
+
+        function logout() {
+            localStorage.removeItem(STORAGE_CURRENT);
+            user = null;
+            document.getElementById('app-header').classList.add('hidden');
+            document.getElementById('app-main').classList.add('hidden');
+            document.getElementById('bottom-dock').classList.add('hidden');
+            document.getElementById('auth-form').reset();
+            document.getElementById('reg-gender').value = 'آقا';
+            document.querySelectorAll('#auth-form .seg-item').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-gender') === 'آقا');
+            });
+            document.getElementById('view-auth').classList.add('active');
+        }
+
+        function nav(viewId) {
+            document.querySelectorAll('#app-main .view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.querySelector(`.dock-btn[data-view="${viewId}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (viewId === 'dashboard') {
+                syncFilterOptions();
+                renderTrips();
+            } else if (viewId === 'add') {
+                setDefaultCurrentTime();
+            } else if (viewId === 'rating') {
+                renderHistory();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateUIStats() {
+            if (!user) return;
+            const activeCount = trips.filter(t => t.capacity > 0).length;
+            const mineCount = trips.filter(t => t.creatorSid === user.sid).length;
+            const joinedCount = joinedTrips.filter(j => j.userSid === user.sid && j.status !== 'cancelled').length;
+
+            document.getElementById('header-avatar').innerText = user.name.trim().charAt(0) || 'ک';
+            document.getElementById('header-name').innerText = user.name;
+            document.getElementById('welcome-name').innerText = user.name.split(' ')[0] || user.name;
+            document.getElementById('header-rating').innerText = Number(user.rating).toFixed(1);
+            document.getElementById('header-sid').innerText = user.sid;
+            document.getElementById('header-tokens').innerText = user.tokens;
+            document.getElementById('header-active-trips').innerText = activeCount;
+
+            document.getElementById('stat-active').innerText = activeCount;
+            document.getElementById('stat-mine').innerText = mineCount;
+            document.getElementById('stat-tokens').innerText = user.tokens;
+            document.getElementById('stat-joined').innerText = joinedCount;
+            document.getElementById('count-all').innerText = activeCount;
+            document.getElementById('count-mine').innerText = mineCount;
+        }
+
+        // انتخابگر ۲۴ ساعته ساعت حرکت
+        function init24HourPicker() {
+            const hSel = document.getElementById('trip-hour');
+            const mSel = document.getElementById('trip-minute');
+            if (!hSel || !mSel) return;
+
+            hSel.innerHTML = '';
+            for (let h = 0; h < 24; h++) {
+                const v = String(h).padStart(2, '0');
+                hSel.innerHTML += `<option value="${v}">${v}</option>`;
+            }
+            mSel.innerHTML = '';
+            for (let m = 0; m < 60; m++) {
+                const v = String(m).padStart(2, '0');
+                mSel.innerHTML += `<option value="${v}">${v}</option>`;
+            }
+            setDefaultCurrentTime();
+        }
+
+        function setDefaultCurrentTime() {
+            const now = new Date();
+            const hSel = document.getElementById('trip-hour');
+            const mSel = document.getElementById('trip-minute');
+            if (hSel && mSel) {
+                hSel.value = String(now.getHours()).padStart(2, '0');
+                mSel.value = String(now.getMinutes()).padStart(2, '0');
+            }
+        }
+
+        function toggleCustomLoc(type) {
+            const sel = document.getElementById(`trip-${type}`);
+            const inp = document.getElementById(`trip-${type}-custom`);
+            if (sel.value === 'سایر') {
+                inp.classList.remove('hidden');
+                inp.required = true;
+                inp.focus();
+            } else {
+                inp.classList.add('hidden');
+                inp.required = false;
+                inp.value = '';
+            }
+        }
+
+        // مدیریت منوی کشویی فیلتر مسیر
+        function toggleFilterMenu(forceOpen) {
+            const acc = document.getElementById('filter-accordion');
+            const panel = document.getElementById('filter-panel');
+            const btn = document.getElementById('filter-toggle');
+            const open = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !open);
+            acc.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+        }
+
+        function applyQuickRoute(from, to) {
+            setTab('all');
+            syncFilterOptions();
+            document.getElementById('filter-from').value = from;
+            document.getElementById('filter-to').value = to;
+            renderTrips();
+            toggleFilterMenu(false);
+            showToast(`فیلتر مسیر: ${from} به ${to}`);
+        }
+
+        function applyAndCloseFilter() {
+            renderTrips();
+            toggleFilterMenu(false);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-from').value = '';
+            document.getElementById('filter-to').value = '';
+            renderTrips();
+            toggleFilterMenu(false);
+        }
+
+        function syncFilterOptions() {
+            const fSel = document.getElementById('filter-from');
+            const tSel = document.getElementById('filter-to');
+            if (!fSel || !tSel) return;
+
+            const prevF = fSel.value;
+            const prevT = tSel.value;
+            const fSet = new Set(DEFAULT_LOCATIONS);
+            const tSet = new Set(DEFAULT_LOCATIONS);
+            trips.forEach(t => {
+                if (t.from) fSet.add(t.from);
+                if (t.to) tSet.add(t.to);
+            });
+
+            fSel.innerHTML = '<option value="">همه مبدأها</option>';
+            fSet.forEach(loc => { fSel.innerHTML += `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`; });
+
+            tSel.innerHTML = '<option value="">همه مقصدها</option>';
+            tSet.forEach(loc => { tSel.innerHTML += `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`; });
+
+            if (fSet.has(prevF)) fSel.value = prevF;
+            if (tSet.has(prevT)) tSel.value = prevT;
+        }
+
+        function updateActiveFilterBadge() {
+            const f = document.getElementById('filter-from')?.value || '';
+            const t = document.getElementById('filter-to')?.value || '';
+            const chip = document.getElementById('active-filter-chip');
+            const clearBtn = document.getElementById('filter-clear-btn');
+            const acc = document.getElementById('filter-accordion');
+
+            if (f || t) {
+                chip.innerText = f && t ? `${f} ← ${t}` : (f ? `از ${f}` : `به ${t}`);
+                chip.classList.remove('hidden');
+                clearBtn.classList.remove('hidden');
+                acc.classList.add('has-filter');
+            } else {
+                chip.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                acc.classList.remove('has-filter');
+            }
+        }
+
+        function setTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-all').classList.toggle('active', tab === 'all');
+            document.getElementById('tab-mine').classList.toggle('active', tab === 'mine');
+            renderTrips();
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = String(str ?? '');
+            return div.innerHTML;
+        }
+
+        function isGenderAllowed(trip) {
+            if (trip.gender === 'فقط آقایان') return user.gender === 'آقا';
+            if (trip.gender === 'فقط خانم‌ها') return user.gender === 'خانم';
+            return true;
+        }
+
+        function hasJoined(trip) {
+            return Array.isArray(trip.passengers) && trip.passengers.some(p => p.sid === user.sid);
+        }
+
+        // رندر تابلوی سفرها
+        function renderTrips() {
+            updateUIStats();
+            updateActiveFilterBadge();
+
+            const fFrom = document.getElementById('filter-from').value;
+            const fTo = document.getElementById('filter-to').value;
+            const container = document.getElementById('trips-container');
+            container.innerHTML = '';
+
+            let list = trips;
+            if (currentTab === 'mine') {
+                list = list.filter(t => t.creatorSid === user.sid);
+            } else {
+                list = list.filter(t => t.capacity > 0 || hasJoined(t));
+                if (fFrom) list = list.filter(t => t.from === fFrom);
+                if (fTo) list = list.filter(t => t.to === fTo);
+            }
+
+            if (list.length === 0) {
+                const title = currentTab === 'mine' ? 'هنوز سفری ثبت نکرده‌اید' : 'هیچ سفری در این مسیر ثبت نشده';
+                const desc = currentTab === 'mine' ? 'سفرهایی که ایجاد می‌کنید اینجا نمایش داده می‌شوند.' : 'اولین نفری باشید که سفر جدید ثبت می‌کند!';
+                container.innerHTML = `
+                    <div class="glass-panel empty-state">
+                        <div class="empty-ico-circle"><i class="fa fa-car-side"></i></div>
+                        <h3>${title}</h3>
+                        <p>${desc}</p>
+                        <div class="mt-2">
+                            <button type="button" class="btn-gradient-sm" onclick="nav('add')">
+                                <i class="fa fa-plus"></i> ثبت سفر جدید
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(t => {
+                const creatorObj = users[t.creatorSid];
+                const liveRating = creatorObj ? Number(creatorObj.rating).toFixed(1) : Number(t.rating || 5).toFixed(1);
+                const joined = hasJoined(t);
+                const genderOk = isGenderAllowed(t);
+
+                let actionHtml = '';
+                let passengersHtml = '';
+
+                if (t.creatorSid === user.sid) {
+                    actionHtml = `
+                        <div class="trip-actions">
+                            <span class="pill-badge pill-own"><i class="fa fa-check"></i> سفر شما</span>
+                            <button type="button" class="btn-danger-glass" onclick="openDeleteModal(${t.id})" title="لغو سفر"><i class="fa fa-trash-alt"></i></button>
+                        </div>
+                    `;
+                    if (Array.isArray(t.passengers) && t.passengers.length > 0) {
+                        const rows = t.passengers.map(p => `
+                            <div class="passenger-row">
+                                <span>${escapeHtml(p.name)}</span>
+                                <span style="direction:ltr; color:var(--cyan);">${escapeHtml(p.contact)}</span>
+                            </div>
+                        `).join('');
+                        passengersHtml = `
+                            <div class="passengers-box">
+                                <div class="passengers-head"><i class="fa fa-users"></i> هم‌سفرهای تاییدشده (${t.passengers.length} نفر)</div>
+                                ${rows}
+                            </div>
+                        `;
+                    }
+                } else if (joined) {
+                    actionHtml = `
+                        <div class="trip-actions">
+                            <button type="button" class="btn-gradient-sm" onclick="showContact(${t.id})"><i class="fa fa-phone-alt"></i> اطلاعات تماس</button>
+                            <button type="button" class="btn-danger-glass" onclick="leaveTrip(${t.id})">لغو</button>
+                        </div>
+                    `;
+                } else if (!genderOk) {
+                    actionHtml = `<span class="pill-badge pill-locked"><i class="fa fa-lock"></i> ${escapeHtml(t.gender)}</span>`;
+                } else {
+                    actionHtml = `<button type="button" class="btn-gradient-sm" onclick="openJoinModal(${t.id})">هم‌سفر می‌شوم (۱ 🪙)</button>`;
+                }
+
+                const noteHtml = t.note ? `<div class="trip-note"><i class="fa fa-comment-alt" style="color:var(--cyan); margin-left:6px;"></i>${escapeHtml(t.note)}</div>` : '';
+                const capText = t.capacity > 0 ? `${t.capacity} نفر` : 'تکمیل شده';
+
+                const card = document.createElement('div');
+                card.className = 'trip-card';
+                card.innerHTML = `
+                    <div class="trip-top">
+                        <div class="trip-route"><i class="fa fa-taxi"></i> ${escapeHtml(t.from)} به ${escapeHtml(t.to)}</div>
+                        <div class="trip-time"><i class="fa fa-clock"></i> ${escapeHtml(t.time)}</div>
+                    </div>
+                    <div class="trip-meta">
+                        <span><i class="fa fa-user-circle"></i> ${escapeHtml(t.creator)} <i class="fa fa-star" style="color:var(--gold);"></i> ${escapeHtml(liveRating)}</span>
+                        <span>ظرفیت: <b style="color:var(--text-main);">${capText}</b></span>
+                    </div>
+                    ${noteHtml}
+                    ${passengersHtml}
+                    <div class="trip-bottom">
+                        <span class="pill-badge">${escapeHtml(t.gender)}</span>
+                        ${actionHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function handleAddTrip(e) {
+            e.preventDefault();
+            const fSel = document.getElementById('trip-from').value;
+            const tSel = document.getElementById('trip-to').value;
+            const fromVal = fSel === 'سایر' ? document.getElementById('trip-from-custom').value.trim() : fSel;
+            const toVal = tSel === 'سایر' ? document.getElementById('trip-to-custom').value.trim() : tSel;
+
+            if (!fromVal || !toVal) {
+                showToast('لطفاً مبدأ و مقصد را وارد کنید.');
+                return;
+            }
+            if (fromVal === toVal) {
+                showToast('مبدأ و مقصد نمی‌توانند یکسان باشند.');
+                return;
+            }
+
+            const time24 = `${document.getElementById('trip-hour').value}:${document.getElementById('trip-minute').value}`;
+            const cap = parseInt(document.getElementById('trip-capacity').value, 10);
+            const note = document.getElementById('trip-note').value.trim();
+
+            trips.unshift({
+                id: Date.now(),
+                creator: user.name,
+                creatorSid: user.sid,
+                rating: user.rating,
+                contact: user.contact,
+                from: fromVal,
+                to: toVal,
+                time: time24,
+                capacity: cap,
+                gender: document.getElementById('trip-gender').value,
+                note,
+                passengers: []
+            });
+
+            saveData();
+            syncFilterOptions();
+            e.target.reset();
+            document.getElementById('trip-from-custom').classList.add('hidden');
+            document.getElementById('trip-to-custom').classList.add('hidden');
+            document.getElementById('trip-from-custom').required = false;
+            document.getElementById('trip-to-custom').required = false;
+            showToast('سفر با موفقیت در تابلو ثبت شد.');
+            nav('dashboard');
+        }
+
+        function openJoinModal(id) {
+            const trip = trips.find(t => t.id === id);
+            if (!trip) return;
+            if (Number(user.rating) < 2.5) {
+                showToast('امتیاز شما زیر ۲.۵ است و امکان رزرو سفر جدید ندارید.');
+                return;
+            }
+            if (hasJoined(trip)) { showContact(id); return; }
+            if (!isGenderAllowed(trip)) { showToast(`این سفر ${trip.gender} است.`); return; }
+            if (trip.capacity < 1) { showToast('ظرفیت این سفر تکمیل شده است.'); return; }
+
+            pendingJoinId = id;
+            document.getElementById('join-modal').style.display = 'flex';
+        }
+
+        function confirmJoin() {
+            closeModal('join-modal');
+            if (user.tokens < 1) {
+                showToast('موجودی توکن شما کافی نیست!');
+                return;
+            }
+            const trip = trips.find(t => t.id === pendingJoinId);
+            if (!trip || trip.capacity < 1 || hasJoined(trip)) return;
+
+            trip.capacity -= 1;
+            if (!Array.isArray(trip.passengers)) trip.passengers = [];
+            trip.passengers.push({ sid: user.sid, name: user.name, contact: user.contact });
+
+            user.tokens -= 1;
+            users[user.sid] = user;
+
+            joinedTrips.unshift({
+                id: Date.now(),
+                tripId: trip.id,
+                userSid: user.sid,
+                creatorSid: trip.creatorSid,
+                from: trip.from,
+                to: trip.to,
+                time: trip.time,
+                creator: trip.creator,
+                contact: trip.contact,
+                date: new Date().toLocaleDateString('fa-IR'),
+                status: 'active',
+                ratedScore: null
+            });
+
+            pendingJoinId = null;
+            saveData();
+            document.getElementById('contact-modal-title').innerText = 'رزرو با موفقیت انجام شد';
+            document.getElementById('contact-info').innerText = trip.contact;
+            document.getElementById('contact-modal').style.display = 'flex';
+            renderTrips();
+        }
+
+        function showContact(tripId) {
+            const trip = trips.find(t => t.id === tripId);
+            if (!trip || !hasJoined(trip)) return;
+            document.getElementById('contact-modal-title').innerText = 'اطلاعات تماس هم‌سفر';
+            document.getElementById('contact-info').innerText = trip.contact;
+            document.getElementById('contact-modal').style.display = 'flex';
+        }
+
+        function copyContact() {
+            const text = document.getElementById('contact-info').innerText.trim();
+            if (!text) return;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('اطلاعات تماس کپی شد.');
+            } catch (err) {
+                showToast('امکان کپی خودکار وجود نداشت.');
+            }
+        }
+
+        function leaveTrip(tripId) {
+            const trip = trips.find(t => t.id === tripId);
+            if (!trip || !hasJoined(trip)) return;
+
+            trip.passengers = trip.passengers.filter(p => p.sid !== user.sid);
+            trip.capacity += 1;
+            user.tokens += 1;
+            users[user.sid] = user;
+
+            const rec = joinedTrips.find(j => j.tripId === tripId && j.userSid === user.sid && j.status === 'active');
+            if (rec) rec.status = 'cancelled';
+
+            saveData();
+            renderTrips();
+            showToast('هم‌سفری لغو شد و ۱ توکن به حسابتان برگشت.');
+        }
+
+        function openDeleteModal(id) {
+            pendingDeleteId = id;
+            document.getElementById('delete-modal').style.display = 'flex';
+        }
+
+        function confirmDeleteTrip() {
+            closeModal('delete-modal');
+            const trip = trips.find(t => t.id === pendingDeleteId);
+            if (!trip) return;
+
+            if (Array.isArray(trip.passengers)) {
+                trip.passengers.forEach(p => {
+                    if (users[p.sid]) users[p.sid].tokens += 1;
+                });
+            }
+            joinedTrips.forEach(j => {
+                if (j.tripId === trip.id && j.status === 'active') j.status = 'cancelled';
+            });
+
+            trips = trips.filter(t => t.id !== pendingDeleteId);
+            pendingDeleteId = null;
+            saveData();
+            syncFilterOptions();
+            renderTrips();
+            showToast('سفر لغو و از تابلو حذف شد.');
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-container');
+            const myList = joinedTrips.filter(j => j.userSid === user.sid);
+
+            if (myList.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-panel empty-state">
+                        <div class="empty-ico-circle"><i class="fa fa-star"></i></div>
+                        <h3>سفری برای امتیازدهی وجود ندارد</h3>
+                        <p>پس از پیوستن به سفرهای دیگران، سابقه هم‌سفری‌های شما اینجا نمایش داده می‌شود.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            myList.forEach(item => {
+                let ratingHtml = '';
+                if (item.status === 'cancelled') {
+                    ratingHtml = `<span class="pill-badge pill-cancelled">لغو شده</span>`;
+                } else if (item.ratedScore) {
+                    ratingHtml = `<span class="pill-badge pill-own"><i class="fa fa-star" style="color:var(--gold);"></i> امتیاز ثبت‌شده: ${item.ratedScore} از ۵</span>`;
+                } else {
+                    const stars = [1, 2, 3, 4, 5].map(s =>
+                        `<button type="button" class="star-btn" onclick="rateTrip(${item.id}, ${s})" title="${s} ستاره"><i class="fa fa-star"></i></button>`
+                    ).join('');
+                    ratingHtml = `<div class="stars-group">${stars}</div>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'trip-card';
+                card.innerHTML = `
+                    <div class="trip-top">
+                        <div class="trip-route"><i class="fa fa-taxi"></i> ${escapeHtml(item.from)} به ${escapeHtml(item.to)}</div>
+                        <div class="trip-time"><i class="fa fa-clock"></i> ${escapeHtml(item.time)}</div>
+                    </div>
+                    <div class="trip-meta">
+                        <span>هم‌سفر: ${escapeHtml(item.creator)}</span>
+                        <span style="direction:ltr;">${escapeHtml(item.contact)}</span>
+                    </div>
+                    <div class="trip-bottom">
+                        <span class="pill-badge">${escapeHtml(item.date)}</span>
+                        ${ratingHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function rateTrip(recordId, score) {
+            const rec = joinedTrips.find(j => j.id === recordId && j.userSid === user.sid);
+            if (!rec || rec.ratedScore || rec.status === 'cancelled') return;
+
+            rec.ratedScore = score;
+            if (rec.creatorSid && users[rec.creatorSid]) {
+                const target = users[rec.creatorSid];
+                target.ratingSum = (target.ratingSum || 5) + score;
+                target.ratingCount = (target.ratingCount || 1) + 1;
+                target.rating = Number((target.ratingSum / target.ratingCount).toFixed(1));
+            }
+            saveData();
+            renderHistory();
+            showToast(`امتیاز ${score} ستاره با موفقیت ثبت شد ⭐`);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if (toastTimer) clearTimeout(toastTimer);
+            t.innerText = msg;
+            t.classList.add('show');
+            toastTimer = setTimeout(() => {
+                t.classList.remove('show');
+                toastTimer = null;
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
